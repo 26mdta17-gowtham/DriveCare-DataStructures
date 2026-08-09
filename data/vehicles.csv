@@ -1,0 +1,4 @@
+vehicle_id,customer_id,make,model,reg_number,vehicle_type
+V001,C001,Maruti Suzuki,Swift,KA05AB1234,Hatchback
+V002,C002,Hyundai,Creta,KA03CD5678,SUV
+V003,C003,Honda,City,KA05EF9012,Sedan
