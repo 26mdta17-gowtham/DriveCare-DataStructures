@@ -2,3 +2,5 @@ service_id,vehicle_id,customer_id,service_type,description,status,timestamp,cost
 S001,V001,C001,Oil Change,Engine oil and filter replacement,Completed,2026-08-01 09:15:00,1200
 S002,V002,C002,Brake Inspection,Front and rear brake pad check,Completed,2026-08-02 11:30:00,800
 S003,V004,C004,Brake Inspection,Brake Inspection for KL21F2876,In Progress,2026-08-09 13:38:33,0
+S004,V004,C004,Brake Inspection,Brake Inspection for KA21H2908,In Progress,2026-08-10 10:39:15,0
+S005,V002,C002,Oil Change,Oil Change for KA03CD5678,In Progress,2026-08-10 10:41:03,0

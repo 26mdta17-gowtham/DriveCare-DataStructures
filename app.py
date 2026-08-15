@@ -12,7 +12,7 @@ from algorithms.queue import ServiceQueue
 from algorithms.stack import BillingStack
 from utils.data_manager import load_csv, save_csv, append_row, get_next_id, delete_rows
 
-st.set_page_config(page_title="DriveCare - Phase 1", page_icon="🔧", layout="wide")
+st.set_page_config(page_title="DriveCare - Phase 1", page_icon="", layout="wide")
 
 
 # Session state setup — keeps DSA objects alive across reruns
@@ -159,11 +159,10 @@ elif page == "Customer & Vehicle":
             key="delete_type_radio",
         )
 
-        st.write("")  # small spacing
+        st.write("")
+        
 
-        # -----------------------------------------------------
         # DELETE VEHICLE ONLY
-        # -----------------------------------------------------
         if delete_type == "Vehicle only":
             if vehicles_df.empty:
                 st.info("No vehicles to remove yet.")
@@ -193,9 +192,8 @@ elif page == "Customer & Vehicle":
                         st.session_state["toast_msg"] = f"🗑️ Vehicle **{vrow['reg_number']}** removed"
                     st.rerun()
 
-        # -----------------------------------------------------
+        
         # DELETE CUSTOMER (+ CASCADING VEHICLES)
-        # -----------------------------------------------------
         else:
             if customers_df.empty:
                 st.info("No customers to remove yet.")
@@ -330,7 +328,7 @@ elif page == "Service Queue":
             for i, item in enumerate(queue_items):
                 if i == 0:
                     with st.container(border=True):
-                        st.markdown(f"🟢 **NEXT UP** — {item['reg_number']} ({item['customer_name']})")
+                        st.markdown(f"🟢**NEXT UP** — {item['reg_number']} ({item['customer_name']})")
                         st.caption(f"{item['service_type']} · queued at {item['queued_at']}")
                 else:
                     st.markdown(
@@ -440,11 +438,11 @@ elif page == "Billing":
             with st.form("discount_form", clear_on_submit=True):
                 disc_reason = st.text_input("Discount reason", value="Loyalty Discount")
                 disc_amount = st.number_input("Discount (₹)", min_value=0, step=50)
-                disc_submitted = st.form_submit_button("🏷️ Apply Discount", use_container_width=True)
+                disc_submitted = st.form_submit_button("🏷️Apply Discount", use_container_width=True)
                 if disc_submitted:
                     if disc_amount > 0:
                         stack.apply_discount(disc_amount, disc_reason)
-                        st.session_state["toast_msg"] = f"🏷️ Discount applied: **{disc_reason}** (-₹{disc_amount})"
+                        st.session_state["toast_msg"] = f"🏷️Discount applied: **{disc_reason}** (-₹{disc_amount})"
                         st.rerun()
                     else:
                         st.error("Enter a discount amount greater than 0.")
@@ -452,9 +450,9 @@ elif page == "Billing":
             if st.button("↩️ Undo Last Item", type="secondary", use_container_width=True):
                 removed = stack.pop()
                 if removed:
-                    st.session_state["toast_msg"] = f"↩️ Removed **{removed['item']}** (₹{abs(removed['amount'])})"
+                    st.session_state["toast_msg"] = f"↩️Removed **{removed['item']}** (₹{abs(removed['amount'])})"
                 else:
-                    st.session_state["toast_msg"] = "⚠️ Nothing to undo — bill is empty."
+                    st.session_state["toast_msg"] = "⚠️Nothing to undo, bill is empty."
                 st.rerun()
 
         with col2:
